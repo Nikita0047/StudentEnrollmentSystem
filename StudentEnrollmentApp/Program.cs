@@ -1,3 +1,5 @@
+using StudentEnrollmentApp.DAL;
+
 namespace StudentEnrollmentApp
 {
     public class Program
@@ -8,6 +10,11 @@ namespace StudentEnrollmentApp
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+            var connectionString = builder.Configuration
+                              .GetConnectionString("DefaultConnection");
+
+            builder.Services.AddScoped<CourseRepo>();
+            builder.Services.AddScoped<StudentRepo>();
 
             var app = builder.Build();
 

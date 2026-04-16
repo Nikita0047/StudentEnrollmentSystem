@@ -1,0 +1,30 @@
+﻿@model List<Courses>
+@{
+    ViewData["Title"] = "CourseList";
+}
+<h1>Course List</h1>
+<table>
+    <thead>
+        <tr>
+            <td>CourseID</td>
+            <td>CourseName</td>
+            <td>Credits</td>
+            <td>EnrolledCount</td>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach(var item in Model)
+        {
+            <tr>
+                <td>@item.CourseID</td>
+                <td>@item.CourseName</td>
+                <td>@item.Credits</td>
+                <td>@item.EnrolledCount</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.CourseID" class="btn btn-secondary">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@item.CourseID" class="btn btn-secondary">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
