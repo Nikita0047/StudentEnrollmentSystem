@@ -1,4 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 
 namespace StudentEnrollmentApp.Models
 {
@@ -20,7 +20,12 @@ namespace StudentEnrollmentApp.Models
         [EmailAddress(ErrorMessage = "Invalid email format.")]
         [StringLength(100)]
         public string Email { get; set; }
-        public int CourseID { get; set; }   
+        
+        
+        public int? CourseID { get; set; }
 
+        // Extra properties for display in lists
+        public string? CourseName { get; set; }
+        public int? Credits { get; set; }
     }
 }

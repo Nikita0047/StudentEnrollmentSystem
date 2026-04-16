@@ -1,0 +1,104 @@
+﻿@model List<Students>
+@{
+    ViewData["Title"] = "Search Students";
+}
+
+<h2>Search Students</h2>
+
+<!-- SEARCH FORM -->
+<form method="get" asp-action="Search" asp-controller="Students">
+    <div class="row mb-3">
+        <div class="col-md-3">
+            <label class="form-label">Email Domain</label>
+            <input type="text" name="emailDomain" class="form-control"
+                   value="@ViewBag.EmailDomain"
+                   placeholder="e.g., gmail.com, yahoo.com" />
+            <small class="text-muted">Example: @@gmail.com</small>
+        </div>
+
+        <div class="col-md-3">
+            <label class="form-label">Course Name</label>
+            <input type="text" name="courseName" class="form-control"
+                   value="@ViewBag.CourseName"
+                   placeholder="e.g., Mathematics" />
+        </div>
+
+        <div class="col-md-2">
+            <label class="form-label">Min Credits</label>
+            <input type="number" name="minCredits" class="form-control"
+                   value="@ViewBag.MinCredits"
+                   placeholder="0" />
+        </div>
+
+        <div class="col-md-2">
+            <label class="form-label">Max Credits</label>
+            <input type="number" name="maxCredits" class="form-control"
+                   value="@ViewBag.MaxCredits"
+                   placeholder="10" />
+        </div>
+
+        <div class="col-md-2 d-flex align-items-end">
+            <button type="submit" name="exportCsv" value="" class="btn btn-primary me-2">
+                Search
+            </button>
+            <button type="submit" name="exportCsv" value="true" class="btn btn-success">
+                Export CSV
+            </button>
+        </div>
+    </div>
+</form>
+
+<hr />
+
+<!-- MESSAGE WHEN NO FILTER APPLIED -->
+@if (!ViewBag.HasFilter)
+{
+    <div class="alert alert-info">
+        Enter search criteria above and click <strong>Search</strong> to find students.
+    </div>
+}
+else if (Model.Count == 0)
+{
+    <div class="alert alert-warning">
+        No students found matching your criteria.
+    </div>
+}
+
+<!-- RESULTS TABLE (only show if we have results) -->
+@if (Model.Count > 0)
+{
+    <table class="table table-striped table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>FirstName</th>
+                <th>LastName</th>
+                <th>Email</th>
+                <th>CourseName</th>
+                <th>Credits</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.FirstName</td>
+                    <td>@item.LastName</td>
+                    <td>@item.Email</td>
+                    <td>@item.CourseName</td>
+                    <td>@item.Credits</td>
+                    <td>
+                        <a asp-controller="Students" asp-action="Index" class="btn btn-outline-dark btn-sm">
+                            Back to List
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else if (ViewBag.HasFilter)
+{
+    <!-- Show empty state only when filter was applied and no results -->
+    <p class="text-muted">Try adjusting your search criteria.</p>
+}

@@ -1,0 +1,43 @@
+﻿@model List<StudentEnrollmentApp.Models.Students>
+@{
+    ViewData["Title"] = "Students";
+}
+<h1>Students</h1>
+<p>
+    <a asp-action="Create" class="btn btn-primary">Create New</a>
+</p>
+<p>
+    <a asp-action="Search" class="btn btn-primary">Search</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                <td>StudentId</td>
+                <td>FirstName</td>
+                <td>LastName</td>
+                <td>Email</td>
+                <td>CourseName</td>
+                <td>Credits</td>
+             </th>
+         </tr>
+   </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.StudentID</td>
+                <td>@item.FirstName</td>
+                <td>@item.LastName</td>
+                <td>@item.Email</td>
+                <td>@item.CourseName</td>
+                <td>@item.Credits</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.StudentID" class="btn btn-secondary">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@item.StudentID" class="btn btn-info">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+    </table>
